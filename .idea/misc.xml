@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DesignSurface">
+    <option name="filePathToZoomLevelMap">
+      <map>
+        <entry key="app/src/main/res/drawable/bubble_bg.xml" value="0.18" />
+        <entry key="app/src/main/res/drawable/bubble_bottom.xml" value="0.116" />
+        <entry key="app/src/main/res/drawable/bubble_tip.xml" value="0.116" />
+        <entry key="app/src/main/res/drawable/ic_bubble_tip.xml" value="0.193" />
+        <entry key="app/src/main/res/drawable/ic_google_icon.xml" value="0.193" />
+        <entry key="app/src/main/res/layout/activity_main.xml" value="0.3333333333333333" />
+        <entry key="app/src/main/res/layout/fragment_done.xml" value="0.335" />
+        <entry key="app/src/main/res/layout/fragment_greeting.xml" value="0.18781725888324874" />
+        <entry key="app/src/main/res/layout/fragment_question1.xml" value="0.25" />
+        <entry key="app/src/main/res/layout/fragment_question2.xml" value="0.17777777777777778" />
+        <entry key="app/src/main/res/layout/fragment_question3.xml" value="0.17777777777777778" />
+        <entry key="app/src/main/res/layout/fragment_welcome.xml" value="0.17777777777777778" />
+      </map>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_11" default="true" project-jdk-name="Android Studio default JDK" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/build/classes" />
+  </component>
+  <component name="ProjectType">
+    <option name="id" value="Android" />
+  </component>
+</project>

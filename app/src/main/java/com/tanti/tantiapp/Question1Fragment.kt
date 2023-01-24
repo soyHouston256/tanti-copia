@@ -1,0 +1,46 @@
+package com.tanti.tantiapp
+
+import android.os.Bundle
+import androidx.fragment.app.Fragment
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.navigation.fragment.findNavController
+import com.tanti.tantiapp.databinding.FragmentQuestion1Binding
+
+class Question1Fragment : Fragment() {
+    private lateinit var _binding: FragmentQuestion1Binding
+    private val binding get() = _binding!!
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        _binding = FragmentQuestion1Binding.inflate(inflater, container, false)
+        val view = binding.root
+
+        binding.period = 0
+
+        binding.btnNext.setOnClickListener {
+            findNavController().navigate(R.id.action_question1Fragment_to_question2Fragment)
+        }
+
+        binding.periodDaily.setOnClickListener {
+            binding.period = 1
+        }
+
+        binding.periodInterdiary.setOnClickListener {
+            binding.period = 2
+        }
+
+        binding.periodWeekend.setOnClickListener {
+            binding.period = 3
+        }
+
+        binding.periodMonthly.setOnClickListener {
+            binding.period = 4
+        }
+
+        return view
+    }
+}
