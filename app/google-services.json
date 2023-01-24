@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "183444514986",
+    "project_id": "tanti-c87e6",
+    "storage_bucket": "tanti-c87e6.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:183444514986:android:6bfee297ad3c9aa92d88d3",
+        "android_client_info": {
+          "package_name": "com.tanti.tantiapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "183444514986-99h2v8edomvmdbgm3fhmtnngppmqi453.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.tanti.tantiapp",
+            "certificate_hash": "606a12c1324c08ee88496b197f68f07083fe6811"
+          }
+        },
+        {
+          "client_id": "183444514986-d43059k0pkk20ner42apdej4gg744kca.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBta3jfVxTTtYKJG87XTYSZO1kpKu3RtzM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "183444514986-d43059k0pkk20ner42apdej4gg744kca.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
