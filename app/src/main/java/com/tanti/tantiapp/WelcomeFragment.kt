@@ -14,7 +14,6 @@ import com.google.android.gms.auth.api.signin.GoogleSignInClient
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.gms.common.api.ApiException
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.FirebaseAuth.AuthStateListener
 import com.google.firebase.auth.FirebaseAuth.getInstance
 import com.google.firebase.auth.GoogleAuthProvider
 import com.tanti.tantiapp.databinding.FragmentWelcomeBinding
@@ -26,12 +25,7 @@ class WelcomeFragment : Fragment() {
     private lateinit var _binding: FragmentWelcomeBinding
     private val binding get() = _binding!!
 
-    companion object {
-       private const val RC_SIGN_IN = 120
-    }
-
     private lateinit var firebaseAuth: FirebaseAuth
-    private lateinit var firebaseAuthListener: AuthStateListener
     private lateinit var googleSignInClient: GoogleSignInClient
 
 
@@ -47,8 +41,6 @@ class WelcomeFragment : Fragment() {
             }
         }
     }
-
-
 
 
     override fun onCreateView(
@@ -99,5 +91,4 @@ class WelcomeFragment : Fragment() {
     private fun goToNext() {
         findNavController().navigate(R.id.action_welcomeFragment_to_greetingFragment)
     }
-
 }
