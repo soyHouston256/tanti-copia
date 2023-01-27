@@ -1,6 +1,7 @@
 package com.tanti.tantiapp
 
 import android.app.Activity
+import android.content.SharedPreferences
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -8,6 +9,8 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Observer
 import androidx.navigation.fragment.findNavController
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInClient
@@ -17,17 +20,21 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuth.getInstance
 import com.google.firebase.auth.GoogleAuthProvider
 import com.tanti.tantiapp.databinding.FragmentWelcomeBinding
+import com.tanti.tantiapp.utils.print
+import dagger.hilt.android.AndroidEntryPoint
 import java.lang.Exception
+import javax.inject.Inject
 
 
+@AndroidEntryPoint
 class WelcomeFragment : Fragment() {
-
+    @Inject lateinit var sharedPreferences: SharedPreferences
     private lateinit var _binding: FragmentWelcomeBinding
     private val binding get() = _binding!!
 
     private lateinit var firebaseAuth: FirebaseAuth
     private lateinit var googleSignInClient: GoogleSignInClient
-
+    private val userViewModel : UserViewModel by viewModels()
 
     private val authLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if(it.resultCode == Activity.RESULT_OK) {
@@ -41,7 +48,6 @@ class WelcomeFragment : Fragment() {
             }
         }
     }
-
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -58,10 +64,22 @@ class WelcomeFragment : Fragment() {
         googleSignInClient = GoogleSignIn.getClient(requireContext(), gso)
         firebaseAuth = getInstance()
 
+        binding.userViewModel = userViewModel
+        binding.lifecycleOwner = this
+
         val user = getInstance().currentUser
         user?.let {
-            goToNext()
+            userViewModel.find()
         }
+
+        userViewModel.userModel.observe(viewLifecycleOwner, Observer { user ->
+            when {
+                user.amount_monthly != null -> findNavController().navigate(R.id.action_welcomeFragment_to_doneFragment)
+                user.recurring_expense != null -> findNavController().navigate(R.id.action_welcomeFragment_to_question2Fragment)
+                user.email != null -> findNavController().navigate(R.id.action_welcomeFragment_to_question1Fragment)
+                user.email == null -> findNavController().navigate(R.id.action_welcomeFragment_to_greetingFragment)
+            }
+        })
 
         binding.btnLogin.setOnClickListener {
             signIn()

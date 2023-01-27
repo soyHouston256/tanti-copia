@@ -5,7 +5,9 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
 import com.tanti.tantiapp.data.model.UserModel
+import com.tanti.tantiapp.utils.print
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
@@ -13,6 +15,15 @@ class UserService @Inject constructor() {
     companion object {
         const val TAG = "UserService"
     }
+    suspend fun find (): UserModel {
+        return withContext(Dispatchers.IO) {
+            val db = Firebase.firestore
+            val currentUser = FirebaseAuth.getInstance().currentUser
+            val user:UserModel = db.collection("users").document(currentUser?.uid!!).get().await().toObject(UserModel::class.java)!!
+            user
+        }
+    }
+
     suspend fun create (): UserModel {
         return withContext(Dispatchers.IO) {
             val db = Firebase.firestore

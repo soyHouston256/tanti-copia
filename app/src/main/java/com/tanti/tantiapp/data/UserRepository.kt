@@ -16,4 +16,8 @@ class UserRepository @Inject constructor(
     override suspend fun create(): UserModel {
         return api.create()
     }
+
+    override suspend fun find(): UserModel {
+        return api.find()
+    }
 }

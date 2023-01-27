@@ -1,5 +1,6 @@
 package com.tanti.tantiapp
 
+import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -9,10 +10,13 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.tanti.tantiapp.data.model.UserModel
 import com.tanti.tantiapp.databinding.FragmentQuestion1Binding
+import com.tanti.tantiapp.utils.AppPreferences
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class Question1Fragment : Fragment() {
+    @Inject lateinit var sharedPreferences: SharedPreferences
     private lateinit var _binding: FragmentQuestion1Binding
     private val binding get() = _binding!!
     private val userViewModel : UserViewModel by viewModels()
@@ -28,6 +32,7 @@ class Question1Fragment : Fragment() {
 
         binding.btnNext.setOnClickListener {
             userViewModel.update(UserModel(recurring_expense = binding.period))
+            AppPreferences(sharedPreferences).setOnBoarding(2)
             findNavController().navigate(R.id.action_question1Fragment_to_question2Fragment)
         }
 

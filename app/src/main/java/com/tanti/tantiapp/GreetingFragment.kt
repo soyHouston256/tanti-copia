@@ -1,5 +1,6 @@
 package com.tanti.tantiapp
 
+import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -9,11 +10,13 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.google.firebase.auth.FirebaseAuth
 import com.tanti.tantiapp.databinding.FragmentGreetingBinding
+import com.tanti.tantiapp.utils.AppPreferences
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class GreetingFragment : Fragment() {
-
+    @Inject lateinit var sharedPreferences: SharedPreferences
     private lateinit var _binding: FragmentGreetingBinding
     private val binding get() = _binding!!
     private lateinit var firebaseAuth: FirebaseAuth
@@ -35,6 +38,7 @@ class GreetingFragment : Fragment() {
 
         binding.btnGetStarted.setOnClickListener {
             userViewModel.create()
+            AppPreferences(sharedPreferences).setOnBoarding(1)
             findNavController().navigate(R.id.action_greetingFragment_to_question1Fragment)
         }
 

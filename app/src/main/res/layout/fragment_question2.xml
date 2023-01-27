@@ -5,8 +5,8 @@
 
     <data>
         <variable
-            name="amount"
-            type="Float" />
+            name="userViewModel"
+            type="com.tanti.tantiapp.UserViewModel" />
     </data>
 
     <LinearLayout
@@ -75,16 +75,17 @@
                 app:boxCornerRadiusTopStart="16dp"
                 style="@style/ThemeOverlay.Material3.TextInputEditText.OutlinedBox">
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/txt_amount"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="Monto"
                     android:inputType="numberDecimal"
-                    android:text="@={``+amount}"/>
+                    android:text="@={userViewModel.amount}"/>
             </com.google.android.material.textfield.TextInputLayout>
         </LinearLayout>
         <Button
-            android:enabled="@{amount > 0.0}"
-            android:id="@+id/btnNext"
+            android:enabled="@{userViewModel.amountIsValidate}"
+            android:id="@+id/btn_next"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Continuar"
