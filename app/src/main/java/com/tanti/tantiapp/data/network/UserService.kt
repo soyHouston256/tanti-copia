@@ -19,8 +19,8 @@ class UserService @Inject constructor() {
         return withContext(Dispatchers.IO) {
             val db = Firebase.firestore
             val currentUser = FirebaseAuth.getInstance().currentUser
-            val user:UserModel = db.collection("users").document(currentUser?.uid!!).get().await().toObject(UserModel::class.java)!!
-            user
+            val user: UserModel? = db.collection("users").document(currentUser?.uid!!).get().await()?.toObject(UserModel::class.java)
+            user ?: UserModel()
         }
     }
 

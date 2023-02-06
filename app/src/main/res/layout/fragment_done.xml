@@ -9,9 +9,9 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:context=".DoneFragment"
+        tools:context=".ui.view.DoneFragment"
         android:orientation="vertical"
-        android:padding="20dp"
+        android:padding="30dp"
         android:gravity="center_vertical"
         android:background="@color/white">
 
@@ -34,7 +34,7 @@
                         android:layout_width="270dp"
                         android:layout_height="wrap_content"
                         android:gravity="center"
-                        android:text="Alimentame con tus gastos para subir de nivel, hazlo  de forma diaria semanal o mensual, sigue estos pasos."
+                        android:text="Alimentame con tus gastos para subir de nivel, hazlo de forma diaria semanal o mensual, sigue estos pasos."
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintLeft_toLeftOf="parent"
                         app:layout_constraintRight_toRightOf="parent"
@@ -145,9 +145,9 @@
             </LinearLayout>
 
             <ImageView
-                android:src="@drawable/ic_tanti_icon"
-                android:layout_width="64dp"
-                android:layout_height="64dp" />
+                android:src="@drawable/ic_tanti_looking"
+                android:layout_width="90dp"
+                android:layout_height="100dp" />
         </LinearLayout>
         <Button
             android:id="@+id/btn_finish"

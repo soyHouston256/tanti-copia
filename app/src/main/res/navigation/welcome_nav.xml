@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/welcomeFragment"
-        android:name="com.tanti.tantiapp.WelcomeFragment"
+        android:name="com.tanti.tantiapp.ui.view.WelcomeFragment"
         android:label="fragment_welcome"
         tools:layout="@layout/fragment_welcome" >
         <action
@@ -28,7 +28,7 @@
     </fragment>
     <fragment
         android:id="@+id/greetingFragment"
-        android:name="com.tanti.tantiapp.GreetingFragment"
+        android:name="com.tanti.tantiapp.ui.view.GreetingFragment"
         android:label="fragment_greeting"
         tools:layout="@layout/fragment_greeting" >
         <action
@@ -37,7 +37,7 @@
     </fragment>
     <fragment
         android:id="@+id/question1Fragment"
-        android:name="com.tanti.tantiapp.Question1Fragment"
+        android:name="com.tanti.tantiapp.ui.view.Question1Fragment"
         android:label="fragment_question1"
         tools:layout="@layout/fragment_question1" >
         <action
@@ -46,7 +46,7 @@
     </fragment>
     <fragment
         android:id="@+id/question2Fragment"
-        android:name="com.tanti.tantiapp.Question2Fragment"
+        android:name="com.tanti.tantiapp.ui.view.Question2Fragment"
         android:label="fragment_question2"
         tools:layout="@layout/fragment_question2" >
         <action
@@ -55,7 +55,7 @@
     </fragment>
     <fragment
         android:id="@+id/doneFragment"
-        android:name="com.tanti.tantiapp.DoneFragment"
+        android:name="com.tanti.tantiapp.ui.view.DoneFragment"
         android:label="fragment_done"
         tools:layout="@layout/fragment_done" >
         <action
@@ -64,7 +64,7 @@
     </fragment>
     <fragment
         android:id="@+id/mainFragment"
-        android:name="com.tanti.tantiapp.MainFragment"
+        android:name="com.tanti.tantiapp.ui.view.MainFragment"
         android:label="fragment_main"
         tools:layout="@layout/fragment_main" />
 </navigation>

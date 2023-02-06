@@ -1,4 +1,4 @@
-package com.tanti.tantiapp
+package com.tanti.tantiapp.ui.view
 
 import android.content.SharedPreferences
 import android.os.Bundle
@@ -9,6 +9,8 @@ import android.view.ViewGroup
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.google.firebase.auth.FirebaseAuth
+import com.tanti.tantiapp.R
+import com.tanti.tantiapp.ui.viewmodel.UserViewModel
 import com.tanti.tantiapp.databinding.FragmentGreetingBinding
 import com.tanti.tantiapp.utils.AppPreferences
 import dagger.hilt.android.AndroidEntryPoint

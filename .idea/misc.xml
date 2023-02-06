@@ -3,18 +3,35 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="../../.gradle/caches/transforms-3/c41dfe565f787b0653311067e9369ae3/transformed/material-1.7.0/res/layout/m3_auto_complete_simple_item.xml" value="0.3333333333333333" />
         <entry key="app/src/main/res/drawable/bubble_bg.xml" value="0.18" />
         <entry key="app/src/main/res/drawable/bubble_bottom.xml" value="0.116" />
         <entry key="app/src/main/res/drawable/bubble_tip.xml" value="0.116" />
+        <entry key="app/src/main/res/drawable/ic_baseline_arrow_drop_down_24.xml" value="0.126" />
         <entry key="app/src/main/res/drawable/ic_bubble_tip.xml" value="0.193" />
         <entry key="app/src/main/res/drawable/ic_google_icon.xml" value="0.193" />
+        <entry key="app/src/main/res/drawable/ic_logo_tanti.xml" value="0.1" />
+        <entry key="app/src/main/res/drawable/ic_tanti_greeting.xml" value="0.1" />
+        <entry key="app/src/main/res/drawable/ic_tanti_greeting__1_.xml" value="0.1" />
+        <entry key="app/src/main/res/drawable/ic_tanti_icon.xml" value="0.1" />
+        <entry key="app/src/main/res/layout/activity_budget_create.xml" value="0.20092592592592592" />
+        <entry key="app/src/main/res/layout/activity_expense_create.xml" value="0.2037037037037037" />
         <entry key="app/src/main/res/layout/activity_main.xml" value="0.3333333333333333" />
+        <entry key="app/src/main/res/layout/appbar_main.xml" value="0.375" />
+        <entry key="app/src/main/res/layout/budget_item.xml" value="0.27357025146484376" />
+        <entry key="app/src/main/res/layout/expense_item.xml" value="0.2037037037037037" />
+        <entry key="app/src/main/res/layout/fragment_budget.xml" value="0.3282051282051282" />
         <entry key="app/src/main/res/layout/fragment_done.xml" value="0.335" />
+        <entry key="app/src/main/res/layout/fragment_expenses.xml" value="0.25" />
         <entry key="app/src/main/res/layout/fragment_greeting.xml" value="0.18781725888324874" />
+        <entry key="app/src/main/res/layout/fragment_main.xml" value="0.25" />
         <entry key="app/src/main/res/layout/fragment_question1.xml" value="0.25" />
         <entry key="app/src/main/res/layout/fragment_question2.xml" value="0.17777777777777778" />
         <entry key="app/src/main/res/layout/fragment_question3.xml" value="0.17777777777777778" />
         <entry key="app/src/main/res/layout/fragment_welcome.xml" value="0.17777777777777778" />
+        <entry key="app/src/main/res/layout/select_input.xml" value="0.2037037037037037" />
+        <entry key="app/src/main/res/menu/menu_bottom_main.xml" value="0.3333333333333333" />
+        <entry key="app/src/main/res/menu/menu_payment_methods.xml" value="0.17135416666666667" />
       </map>
     </option>
   </component>

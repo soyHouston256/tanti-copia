@@ -1,4 +1,4 @@
-package com.tanti.tantiapp
+package com.tanti.tantiapp.ui.view
 
 import android.content.SharedPreferences
 import android.os.Bundle
@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.navigation.fragment.findNavController
+import com.tanti.tantiapp.R
 import com.tanti.tantiapp.databinding.FragmentDoneBinding
 import com.tanti.tantiapp.utils.AppPreferences
 import dagger.hilt.android.AndroidEntryPoint

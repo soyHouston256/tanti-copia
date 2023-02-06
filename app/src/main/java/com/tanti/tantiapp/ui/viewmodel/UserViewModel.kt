@@ -1,4 +1,4 @@
-package com.tanti.tantiapp
+package com.tanti.tantiapp.ui.viewmodel
 
 import androidx.lifecycle.*
 import com.tanti.tantiapp.data.model.UserModel

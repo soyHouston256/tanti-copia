@@ -1,4 +1,4 @@
-package com.tanti.tantiapp
+package com.tanti.tantiapp.ui.view
 
 import android.app.Activity
 import android.content.SharedPreferences
@@ -19,8 +19,9 @@ import com.google.android.gms.common.api.ApiException
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuth.getInstance
 import com.google.firebase.auth.GoogleAuthProvider
+import com.tanti.tantiapp.R
+import com.tanti.tantiapp.ui.viewmodel.UserViewModel
 import com.tanti.tantiapp.databinding.FragmentWelcomeBinding
-import com.tanti.tantiapp.utils.print
 import dagger.hilt.android.AndroidEntryPoint
 import java.lang.Exception
 import javax.inject.Inject

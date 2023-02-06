@@ -13,9 +13,9 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:context=".Question1Fragment"
+        tools:context=".ui.view.Question1Fragment"
         android:orientation="vertical"
-        android:padding="20dp"
+        android:padding="30dp"
         android:gravity="center_vertical"
         android:background="@color/white">
 
@@ -29,9 +29,9 @@
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical">
                 <ImageView
-                    android:src="@drawable/ic_tanti_icon"
-                    android:layout_width="56dp"
-                    android:layout_height="56dp" />
+                    android:src="@drawable/ic_tanti_writing"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp" />
                 <FrameLayout
                     android:layout_weight="1"
                     android:layout_width="wrap_content"
@@ -76,7 +76,7 @@
                 android:foreground="?attr/selectableItemBackground"
                 android:clickable="true"
                 android:focusable="true"
-                android:strokeColor="@{period == 1 ? @color/orange_200 : @color/gray}"
+                android:strokeColor="@{period == 1 ? @color/orange : @color/gray}"
                 app:cardBackgroundColor="@{period == 1 ? @color/orange_100 : @color/white}"
                 >
                 <LinearLayout
@@ -104,7 +104,7 @@
                     <FrameLayout
                         android:visibility="@{period == 1 ? View.VISIBLE : View.GONE}"
                         android:background="@drawable/ic_circle"
-                        android:backgroundTint="@color/orange_200"
+                        android:backgroundTint="@color/orange"
                         android:layout_width="24dp"
                         android:layout_height="24dp">
                         <ImageView
@@ -128,7 +128,7 @@
                 android:foreground="?attr/selectableItemBackground"
                 android:clickable="true"
                 android:focusable="true"
-                android:strokeColor="@{period == 2 ? @color/orange_200 : @color/gray}"
+                android:strokeColor="@{period == 2 ? @color/orange : @color/gray}"
                 app:cardBackgroundColor="@{period == 2 ? @color/orange_100 : @color/white}"
                 >
                 <LinearLayout
@@ -159,7 +159,7 @@
                         android:layout_width="20dp"
                         android:layout_height="21dp"
                         android:background="@drawable/ic_circle"
-                        android:backgroundTint="@color/orange_200">
+                        android:backgroundTint="@color/orange">
 
                         <ImageView
                             android:layout_width="12dp"
@@ -182,7 +182,7 @@
                 android:foreground="?attr/selectableItemBackground"
                 android:clickable="true"
                 android:focusable="true"
-                android:strokeColor="@{period == 3 ? @color/orange_200 : @color/gray}"
+                android:strokeColor="@{period == 3 ? @color/orange : @color/gray}"
                 app:cardBackgroundColor="@{period == 3 ? @color/orange_100 : @color/white}"
                 >
                 <LinearLayout
@@ -210,7 +210,7 @@
                     <FrameLayout
                         android:visibility="@{period == 3 ? View.VISIBLE : View.GONE}"
                         android:background="@drawable/ic_circle"
-                        android:backgroundTint="@color/orange_200"
+                        android:backgroundTint="@color/orange"
                         android:layout_width="24dp"
                         android:layout_height="24dp">
                         <ImageView
@@ -234,7 +234,7 @@
                 android:foreground="?attr/selectableItemBackground"
                 android:clickable="true"
                 android:focusable="true"
-                android:strokeColor="@{period == 4 ? @color/orange_200 : @color/gray}"
+                android:strokeColor="@{period == 4 ? @color/orange : @color/gray}"
                 app:cardBackgroundColor="@{period == 4 ? @color/orange_100 : @color/white}"
                 >
                 <LinearLayout
@@ -262,7 +262,7 @@
                     <FrameLayout
                         android:visibility="@{period == 4 ? View.VISIBLE : View.GONE}"
                         android:background="@drawable/ic_circle"
-                        android:backgroundTint="@color/orange_200"
+                        android:backgroundTint="@color/orange"
                         android:layout_width="24dp"
                         android:layout_height="24dp">
                         <ImageView

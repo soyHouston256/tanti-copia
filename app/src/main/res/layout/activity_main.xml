@@ -3,9 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity"
+    tools:context=".ui.view.MainActivity"
     android:orientation="vertical"
-    android:padding="25dp"
     android:gravity="center_vertical"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <fragment
