@@ -19,6 +19,9 @@
             android:name=".ui.view.ExpenseCreateActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.view.IncomeCreateActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.view.MainActivity"
             android:exported="true">
             <intent-filter>

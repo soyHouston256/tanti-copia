@@ -11,10 +11,10 @@
         android:label="fragment_expenses"
         tools:layout="@layout/fragment_expenses" />
     <fragment
-        android:id="@+id/nav_accounts"
-        android:name="com.tanti.tantiapp.ui.view.AccountsFragment"
-        android:label="fragment_accounts"
-        tools:layout="@layout/fragment_accounts" />
+        android:id="@+id/nav_incomes"
+        android:name="com.tanti.tantiapp.ui.view.IncomesFragment"
+        android:label="fragment_incomes"
+        tools:layout="@layout/fragment_incomes" />
     <fragment
         android:id="@+id/nav_budget"
         android:name="com.tanti.tantiapp.ui.view.BudgetFragment"

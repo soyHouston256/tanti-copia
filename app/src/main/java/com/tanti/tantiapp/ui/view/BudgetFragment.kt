@@ -44,6 +44,9 @@ class BudgetFragment : Fragment() {
         _binding = FragmentBudgetBinding.inflate(inflater, container, false)
         val view = binding.root
 
+        binding.lifecycleOwner = this
+        binding.budgetViewModel = budgetViewModel
+
         budgetViewModel.all()
         expenseViewModel.all()
 

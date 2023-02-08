@@ -15,7 +15,10 @@ import com.tanti.tantiapp.ui.viewmodel.SourceViewModel
 import com.tanti.tantiapp.utils.onTextChangedFormat
 import dagger.hilt.android.AndroidEntryPoint
 import androidx.lifecycle.Observer
+import com.tanti.tantiapp.data.model.BudgetModel
 import com.tanti.tantiapp.data.model.SourceModel
+import com.tanti.tantiapp.ui.view.adapters.BudgetAdapter
+import com.tanti.tantiapp.ui.viewmodel.BudgetViewModel
 import kotlinx.coroutines.*
 
 @AndroidEntryPoint
@@ -24,6 +27,7 @@ class ExpenseCreateActivity : AppCompatActivity() {
     private val binding get() = _binding!!
     private val expenseViewModel: ExpenseViewModel by viewModels()
     private val sourceViewModel: SourceViewModel by viewModels()
+    private val budgetViewModel : BudgetViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,6 +46,8 @@ class ExpenseCreateActivity : AppCompatActivity() {
         }
 
         sourceViewModel.all()
+        budgetViewModel.all()
+
         sourceViewModel.sourcesModel.observe(this, Observer {
             val arrayAdapter: ArrayAdapter<SourceModel> = ArrayAdapter<SourceModel>(this, android.R.layout.simple_dropdown_item_1line, it)
             (binding.selectAccount as? MaterialAutoCompleteTextView)?.setAdapter(arrayAdapter)
@@ -50,9 +56,13 @@ class ExpenseCreateActivity : AppCompatActivity() {
             }
         })
 
-        val categories = arrayOf("Category 1", "Category 2", "Category 3", "Category 4")
-        (binding.selectCategory as? MaterialAutoCompleteTextView)?.setSimpleItems(categories)
-
+        budgetViewModel.budgetModel.observe(this, Observer {
+            val arrayAdapter: ArrayAdapter<BudgetModel> = ArrayAdapter<BudgetModel>(this, android.R.layout.simple_dropdown_item_1line, it)
+            (binding.selectCategory as? MaterialAutoCompleteTextView)?.setAdapter(arrayAdapter)
+            binding.selectCategory.setOnItemClickListener { _, _, position, _ ->
+                expenseViewModel.budget.postValue(arrayAdapter.getItem(position))
+            }
+        })
 
         binding.btnCreateExpense.setOnClickListener {
             GlobalScope.launch(Dispatchers.Main){ // launches coroutine in main thread

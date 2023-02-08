@@ -14,6 +14,7 @@ import com.tanti.tantiapp.ui.viewmodel.SourceViewModel
 import com.tanti.tantiapp.utils.onTextChangedFormat
 import androidx.lifecycle.Observer
 import com.tanti.tantiapp.R
+import com.tanti.tantiapp.data.model.BudgetTypeModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
@@ -43,14 +44,13 @@ class BudgetCreateActivity : AppCompatActivity() {
             it.setHomeAsUpIndicator(R.drawable.ic_baseline_arrow_back_24)
         }
 
-        sourceViewModel.all()
-        sourceViewModel.sourcesModel.observe(this, Observer {
-            val arrayAdapter: ArrayAdapter<SourceModel> = ArrayAdapter<SourceModel>(this, android.R.layout.simple_dropdown_item_1line, it)
-            (binding.selectAccount as? MaterialAutoCompleteTextView)?.setAdapter(arrayAdapter)
-            binding.selectAccount.setOnItemClickListener { _, _, position, _ ->
-                budgetViewModel.source.postValue(arrayAdapter.getItem(position))
-            }
-        })
+
+        val budgetTypes = arrayOf(BudgetTypeModel(id = 1, name =  "Gasto Fijo"), BudgetTypeModel(id = 2, name =  "Gasto Variable"))
+        val arrayAdapter: ArrayAdapter<BudgetTypeModel> = ArrayAdapter<BudgetTypeModel>(this, android.R.layout.simple_dropdown_item_1line, budgetTypes)
+        (binding.selectType as? MaterialAutoCompleteTextView)?.setAdapter(arrayAdapter)
+        binding.selectType.setOnItemClickListener { _, _, position, _ ->
+            budgetViewModel.budgetType.postValue(arrayAdapter.getItem(position))
+        }
 
         binding.btnCreateBudget.setOnClickListener {
             GlobalScope.launch (Dispatchers.Main){ // launches coroutine in main thread

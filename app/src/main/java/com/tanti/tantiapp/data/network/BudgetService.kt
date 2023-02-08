@@ -35,7 +35,7 @@ class BudgetService @Inject constructor() {
                 "id" to budget.id,
                 "name" to budget.name,
                 "amount" to budget.amount,
-                "source_id" to budget.source
+                "budget_type" to budget.budget_type
             )
             db.collection("users").document(currentUser?.uid!!)
                 .collection("budget").document().set(data).await()

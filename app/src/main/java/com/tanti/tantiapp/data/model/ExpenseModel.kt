@@ -5,4 +5,5 @@ data class ExpenseModel(
     val name: String? = null,
     val amount: Double? = null,
     val source: Int? = null,
+    val budget: String? = null,
 )
