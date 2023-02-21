@@ -8,11 +8,17 @@
     <color name="purple_500">#FF6200EE</color>
     <color name="purple_700">#FF3700B3</color>
 
-    <color name="black">#FF000000</color>
+    <color name="black">#1C1B1F</color>
     <color name="black_500">#636363</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="white">#FFFFFF</color>
     <color name="orange">#FB91A3</color>
-    <color name="orange_200">#FDD3DA</color>
+    <color name="orange_200">#FFE1E6</color>
+    <color name="orange_500">#F6D6DB</color>
     <color name="orange_700">#E28293</color>
-    <color name="orange_100">#FFF3F1</color>
+    <color name="orange_100">#FFF5F7</color>
+
+    <color name="text_color">#1C1B1F</color>
+    <color name="text_color_invert">#FFFFFF</color>
+
+    <color name="bubble_color">#FFFFFF</color>
 </resources>

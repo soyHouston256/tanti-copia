@@ -16,8 +16,7 @@
         tools:context=".ui.view.Question1Fragment"
         android:orientation="vertical"
         android:padding="30dp"
-        android:gravity="center_vertical"
-        android:background="@color/white">
+        android:gravity="center_vertical" >
 
         <LinearLayout
             android:layout_weight="1"
@@ -77,7 +76,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:strokeColor="@{period == 1 ? @color/orange : @color/gray}"
-                app:cardBackgroundColor="@{period == 1 ? @color/orange_100 : @color/white}"
+                app:cardBackgroundColor="@{period == 1 ? @color/orange_100 : @color/bubble_color}"
                 >
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -129,7 +128,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:strokeColor="@{period == 2 ? @color/orange : @color/gray}"
-                app:cardBackgroundColor="@{period == 2 ? @color/orange_100 : @color/white}"
+                app:cardBackgroundColor="@{period == 2 ? @color/orange_100 : @color/bubble_color}"
                 >
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -183,7 +182,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:strokeColor="@{period == 3 ? @color/orange : @color/gray}"
-                app:cardBackgroundColor="@{period == 3 ? @color/orange_100 : @color/white}"
+                app:cardBackgroundColor="@{period == 3 ? @color/orange_100 : @color/bubble_color}"
                 >
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -235,7 +234,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:strokeColor="@{period == 4 ? @color/orange : @color/gray}"
-                app:cardBackgroundColor="@{period == 4 ? @color/orange_100 : @color/white}"
+                app:cardBackgroundColor="@{period == 4 ? @color/orange_100 : @color/bubble_color}"
                 >
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -280,6 +279,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Continuar"
+            android:textColor="@color/text_color_invert"
             android:textSize="16sp"
             android:enabled="@{period > 0}"/>
     </LinearLayout>

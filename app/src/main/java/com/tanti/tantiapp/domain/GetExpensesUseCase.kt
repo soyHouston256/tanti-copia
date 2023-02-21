@@ -7,5 +7,5 @@ import javax.inject.Inject
 class GetExpensesUseCase @Inject constructor(
     private val repository: ExpenseRepository
 ){
-    suspend operator fun invoke(): List<ExpenseModel>? = repository.all()
+    suspend operator fun invoke(date: String): List<ExpenseModel>? = repository.all(date)
 }

@@ -12,7 +12,7 @@ import com.tanti.tantiapp.R
 import com.tanti.tantiapp.ui.viewmodel.UserViewModel
 import com.tanti.tantiapp.data.model.UserModel
 import com.tanti.tantiapp.databinding.FragmentQuestion1Binding
-import com.tanti.tantiapp.utils.AppPreferences
+import com.tanti.tantiapp.shared.utils.AppPreferences
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 

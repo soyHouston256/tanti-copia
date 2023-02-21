@@ -95,9 +95,9 @@ class WelcomeFragment : Fragment() {
             .addOnCompleteListener { task ->
                 if (task.isSuccessful) {
                     Log.d("WelcomeFragment", "Sign In Successfull")
-                    goToNext()
+                    userViewModel.find()
                 } else {
-                    Log.w("WelcomeFragment", "Sign In Failed")
+                    Log.w("WelcomeFragment", "Sign In Failed ${task.exception?.message}")
                 }
             }
     }
@@ -105,9 +105,5 @@ class WelcomeFragment : Fragment() {
     private fun signIn () {
         val signInIntent = googleSignInClient.signInIntent
         authLauncher.launch(signInIntent)
-    }
-
-    private fun goToNext() {
-        findNavController().navigate(R.id.action_welcomeFragment_to_greetingFragment)
     }
 }

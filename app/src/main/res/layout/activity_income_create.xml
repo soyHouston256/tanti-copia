@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+        <import type="android.view.View" />
         <variable
             name="incomeViewModel"
             type="com.tanti.tantiapp.ui.viewmodel.IncomeViewModel" />
@@ -13,7 +14,6 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         tools:context=".ui.view.ExpenseCreateActivity"
-        android:background="@color/white"
         android:orientation="vertical">
 
         <com.google.android.material.appbar.AppBarLayout
@@ -47,7 +47,10 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:padding="20dp"
+            android:paddingTop="@dimen/padding"
+            android:paddingBottom="@dimen/padding"
+            android:paddingStart="@dimen/padding_lg"
+            android:paddingEnd="@dimen/padding_lg"
             android:orientation="vertical">
 
             <androidx.core.widget.NestedScrollView
@@ -61,6 +64,7 @@
                     android:orientation="vertical">
 
                     <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/txt_description_layout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="10dp"
@@ -74,11 +78,12 @@
                             android:id="@+id/txt_description"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:hint="Descripcion"
+                            android:hint="Descripción"
                             android:text="@={incomeViewModel.name}"/>
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/txt_amount_layout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="10dp"
@@ -97,6 +102,7 @@
                             android:text="@={incomeViewModel.amount}"/>
                     </com.google.android.material.textfield.TextInputLayout>
                     <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/select_source_layout"
                         style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
@@ -107,7 +113,7 @@
                         app:boxCornerRadiusBottomStart="16dp"
                         app:boxCornerRadiusTopStart="16dp">
                         <AutoCompleteTextView
-                            android:id="@+id/selectAccount"
+                            android:id="@+id/select_source"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:inputType="none"
@@ -117,11 +123,16 @@
             </androidx.core.widget.NestedScrollView>
 
             <Button
+                android:visibility="@{incomeViewModel.loading ? View.GONE : View.VISIBLE}"
                 android:id="@+id/btn_create_income"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Registrar Ingreso"
+                android:textColor="@color/text_color_invert"
                 android:textSize="16sp" />
+            <include
+                android:visibility="@{incomeViewModel.loading ? View.VISIBLE : View.GONE}"
+                layout="@layout/button_loading" />
         </LinearLayout>
     </LinearLayout>
 </layout>

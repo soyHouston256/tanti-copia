@@ -1,18 +1,24 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Theme.Tanti" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Primary brand color. -->
         <item name="colorPrimary">@color/orange</item>
         <item name="colorPrimaryVariant">@color/orange_700</item>
         <item name="colorOnPrimary">@color/white</item>
-        <!-- Secondary brand color. -->
         <item name="colorSecondary">@color/orange</item>
         <item name="colorSecondaryVariant">@color/orange_700</item>
         <item name="colorOnSecondary">@color/black</item>
-        <!-- Status bar color. -->
-        <item name="android:statusBarColor" tools:targetApi="l">?attr/colorPrimaryVariant</item>
-<!--        <item name="colorOnSurfaceVariant">@color/purple_200</item>-->
-        <!-- Customize your theme here. -->
+        <item name="android:statusBarColor" tools:targetApi="l">@color/black</item>
+
+<!--        <item name="android:colorBackground">@color/purple_500</item>-->
+        <item name="android:colorBackground">@color/white</item>
+        <item name="android:textColor">@color/black</item>
+        <!--        <item name="colorOnBackground">@color/purple_500</item>-->
+<!--        <item name="colorSurface">@color/purple_500</item>-->
+<!--        <item name="colorOnSurface">@color/purple_500</item>-->
+<!--        <item name="colorSurfaceVariant">@color/purple_500</item>-->
+<!--        <item name="colorOnSurfaceVariant">@color/purple_500</item>-->
+<!--        <item name="colorSurfaceInverse">@color/purple_500</item>-->
+<!--        <item name="colorOnSurfaceInverse">@color/purple_500</item>-->
 
         <item name="bottomNavigationStyle">@style/Widget.App.BottomNavigationView</item>
     </style>
@@ -33,4 +39,13 @@
     <style name="Toolbar.TitleText" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
         <item name="android:textSize">16sp</item>
     </style>
+
+    <style name="SpinnerTheme" parent="android:Widget.Material.Spinner.Underlined">
+        <item name="android:background">@drawable/spinner_bg
+        </item>
+        <item name="android:popupBackground">@drawable/spinner_bg
+        </item>
+        <item name="android:textAlignment">textStart</item>
+    </style>
+
 </resources>

@@ -25,6 +25,9 @@
         <action
             android:id="@+id/action_welcomeFragment_to_doneFragment"
             app:destination="@id/doneFragment" />
+        <action
+            android:id="@+id/action_welcomeFragment_to_question3Fragment"
+            app:destination="@id/question3Fragment" />
     </fragment>
     <fragment
         android:id="@+id/greetingFragment"
@@ -50,8 +53,8 @@
         android:label="fragment_question2"
         tools:layout="@layout/fragment_question2" >
         <action
-            android:id="@+id/action_question2Fragment_to_doneFragment"
-            app:destination="@id/doneFragment" />
+            android:id="@+id/action_question2Fragment_to_question3Fragment"
+            app:destination="@id/question3Fragment" />
     </fragment>
     <fragment
         android:id="@+id/doneFragment"
@@ -66,5 +69,17 @@
         android:id="@+id/mainFragment"
         android:name="com.tanti.tantiapp.ui.view.MainFragment"
         android:label="fragment_main"
-        tools:layout="@layout/fragment_main" />
+        tools:layout="@layout/fragment_main" >
+        <action
+            android:id="@+id/action_mainFragment_to_welcomeFragment"
+            app:destination="@id/welcomeFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/question3Fragment"
+        android:name="com.tanti.tantiapp.ui.view.Question3Fragment"
+        android:label="Question3Fragment" >
+        <action
+            android:id="@+id/action_question3Fragment_to_doneFragment"
+            app:destination="@id/doneFragment" />
+    </fragment>
 </navigation>

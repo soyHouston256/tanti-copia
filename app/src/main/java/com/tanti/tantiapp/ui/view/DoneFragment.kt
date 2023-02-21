@@ -9,7 +9,7 @@ import android.view.ViewGroup
 import androidx.navigation.fragment.findNavController
 import com.tanti.tantiapp.R
 import com.tanti.tantiapp.databinding.FragmentDoneBinding
-import com.tanti.tantiapp.utils.AppPreferences
+import com.tanti.tantiapp.shared.utils.AppPreferences
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -25,10 +25,10 @@ class DoneFragment : Fragment() {
         _binding = FragmentDoneBinding.inflate(inflater, container, false)
         val view = binding.root
 
-        if (AppPreferences(sharedPreferences).getOnBoarding() == 4) findNavController().navigate(R.id.action_doneFragment_to_mainFragment)
+        if (AppPreferences(sharedPreferences).getOnBoarding() == 5) findNavController().navigate(R.id.action_doneFragment_to_mainFragment)
 
         binding.btnFinish.setOnClickListener {
-            AppPreferences(sharedPreferences).setOnBoarding(4)
+            AppPreferences(sharedPreferences).setOnBoarding(5)
             findNavController().navigate(R.id.action_doneFragment_to_mainFragment)
         }
 

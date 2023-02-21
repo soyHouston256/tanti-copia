@@ -1,14 +1,18 @@
 package com.tanti.tantiapp.ui.viewmodel
 
 import androidx.lifecycle.*
+import com.tanti.tantiapp.data.model.ExpenseModel
 import com.tanti.tantiapp.data.model.UserModel
 import com.tanti.tantiapp.domain.CreateNewUserUseCase
 import com.tanti.tantiapp.domain.GetUserUseCase
 import com.tanti.tantiapp.domain.UpdateNewUserUseCase
-import com.tanti.tantiapp.utils.print
-import com.tanti.tantiapp.utils.toCleanDouble
+import com.tanti.tantiapp.shared.utils.AppPreferences
+import com.tanti.tantiapp.shared.utils.print
+import com.tanti.tantiapp.shared.utils.toCleanDouble
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import java.util.*
 import javax.inject.Inject
 
 @HiltViewModel
@@ -21,6 +25,7 @@ class UserViewModel @Inject constructor(
     val amountIsValidate = amount.map { it.toCleanDouble() > 0.0 }
     val userModel: MutableLiveData<UserModel> = MutableLiveData<UserModel>()
     val userLoading: MutableLiveData<Boolean> = MutableLiveData<Boolean>()
+    val userUpdateLoading: MutableLiveData<Boolean> = MutableLiveData<Boolean>()
 
     fun find () {
         userLoading.value = true
@@ -33,10 +38,14 @@ class UserViewModel @Inject constructor(
     }
 
     fun update (user: UserModel) {
+        userUpdateLoading.value = true
         viewModelScope.launch {
-            val result = updateNewUserUseCase(user)
-            result?.let {
-                "result: $it".print()
+            runBlocking {
+                val job = launch {
+                    val result = updateNewUserUseCase(user)
+                }
+                job.join()
+                userUpdateLoading.value = false
             }
         }
     }

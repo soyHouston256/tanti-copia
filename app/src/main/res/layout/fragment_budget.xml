@@ -9,124 +9,168 @@
             name="budgetViewModel"
             type="com.tanti.tantiapp.ui.viewmodel.BudgetViewModel" />
     </data>
-
-
-    <LinearLayout
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        tools:context=".ui.view.BudgetFragment"
-        android:orientation="vertical"
-        android:background="@color/white">
-
+        android:layout_height="match_parent">
         <LinearLayout
-            android:padding="@dimen/padding"
-            android:layout_margin="@dimen/padding"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bubble_bg"
-            android:layout_marginBottom="15dp">
-
-            <LinearLayout
-                android:orientation="vertical"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <TextView
-                    android:text="PRESUPUESTO MENSUAL"
-                    android:textStyle="bold"
-                    android:letterSpacing=".03"
-                    android:textSize="13dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:alpha=".5" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="-1dp">
-
-                    <TextView
-                        android:layout_marginEnd="2dp"
-                        android:text="S/"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textStyle="bold"
-                        android:textSize="18sp" />
-
-                    <TextView
-                        android:id="@+id/budget_total"
-                        android:layout_marginStart="2dp"
-                        android:text="0.0"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textStyle="bold"
-                        android:textSize="18sp" />
-                </LinearLayout>
-
-                <com.google.android.material.progressindicator.LinearProgressIndicator
-                    android:id="@+id/budget_progress"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:trackCornerRadius="16dp"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginBottom="8dp"/>
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="end">
-
-                    <TextView
-                        android:text="S/"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textStyle="bold"
-                        android:alpha=".7"
-                        android:layout_marginEnd="2dp" />
-
-                    <TextView
-                        android:id="@+id/budget_limit"
-                        android:text="0.0"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textStyle="bold"
-                        android:alpha=".7" />
-                </LinearLayout>
-            </LinearLayout>
-        </LinearLayout>
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/gray_500"
-            android:layout_marginBottom="1dp" />
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:visibility="@{budgetViewModel.isEmpty ? View.GONE : View.VISIBLE}"
-            android:layout_weight="1"
-            android:id="@+id/budget_list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:clipToPadding="false"
-            android:nestedScrollingEnabled="false"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:listitem="@layout/budget_item"
-            android:paddingStart="@dimen/padding"
-            android:paddingEnd="@dimen/padding"/>
+            tools:context=".ui.view.BudgetFragment"
+            android:orientation="vertical">
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" >
+                <LinearLayout
+                    android:padding="@dimen/padding"
+                    android:layout_marginTop="@dimen/padding"
+                    android:layout_marginBottom="@dimen/padding"
+                    android:layout_marginEnd="@dimen/padding_lg"
+                    android:layout_marginStart="@dimen/padding_lg"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bubble_bg" >
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:id="@+id/month_name"
+                            android:text="PRESUPUESTO"
+                            android:textStyle="bold"
+                            android:letterSpacing=".03"
+                            android:textSize="13dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:alpha=".5"
+                            android:textAllCaps="true"/>
 
-        <include
-            app:visible="@{budgetViewModel.isEmpty}"
-            app:title="@{`No hay presupuesto`}"
-            app:text="@{`Todavia no haz registrado categorias en tu presupuesto.`}"
-            layout="@layout/empty_list" />
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="-1dp">
 
-        <Button
-            android:layout_margin="@dimen/padding"
-            android:id="@+id/btn_new_expense"
+                            <TextView
+                                android:layout_marginEnd="2dp"
+                                android:text="S/"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textStyle="bold"
+                                android:textSize="18sp" />
+                            <TextView
+                                android:id="@+id/budget_total"
+                                android:layout_marginStart="2dp"
+                                android:text="0.0"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textStyle="bold"
+                                android:textSize="18sp" />
+                        </LinearLayout>
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/budget_progress"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:trackCornerRadius="16dp"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginBottom="8dp"/>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="end">
+
+                            <TextView
+                                android:text="S/"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textStyle="bold"
+                                android:alpha=".7"
+                                android:layout_marginEnd="2dp" />
+
+                            <TextView
+                                android:id="@+id/budget_limit"
+                                android:text="0.0"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textStyle="bold"
+                                android:alpha=".7" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+                <ImageButton
+                    android:background="@android:color/transparent"
+                    android:padding="8dp"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="@dimen/padding"
+                    android:layout_marginBottom="@dimen/padding"
+                    android:layout_gravity="start|center_vertical"
+                    android:id="@+id/btn_prev_month"
+                    android:src="@drawable/ic_baseline_arrow_back_ios_24"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent" />
+                <ImageButton
+                    android:background="@android:color/transparent"
+                    android:padding="8dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_marginTop="@dimen/padding"
+                    android:layout_marginBottom="@dimen/padding"
+                    android:layout_gravity="end|center_vertical"
+                    android:id="@+id/btn_next_month"
+                    android:src="@drawable/ic_baseline_arrow_back_ios_24"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:rotation="180"/>
+            </FrameLayout>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/gray_500"
+                android:layout_marginStart="@dimen/padding_lg"
+                android:layout_marginEnd="@dimen/padding_lg"
+                />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:visibility="@{budgetViewModel.isEmpty ? View.GONE : View.VISIBLE}"
+                android:layout_weight="1"
+                android:id="@+id/budget_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:listitem="@layout/budget_item"
+                android:paddingStart="@dimen/padding_lg"
+                android:paddingEnd="@dimen/padding_lg"/>
+
+            <include
+                app:visible="@{budgetViewModel.isEmpty}"
+                app:title="@{`No hay presupuestos`}"
+                app:text="@{`Todavia no haz registrado categorías en tu presupuesto.`}"
+                layout="@layout/empty_list" />
+
+            <Button
+                android:layout_marginTop="@dimen/padding"
+                android:layout_marginBottom="@dimen/padding"
+                android:layout_marginStart="@dimen/padding_lg"
+                android:layout_marginEnd="@dimen/padding_lg"
+                android:id="@+id/btn_new_budget"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Nueva Categoría"
+                android:textColor="@color/text_color_invert"
+                android:textSize="16sp" />
+        </LinearLayout>
+        <FrameLayout
+            android:visibility="gone"
+            android:id="@+id/bottom_sheet_overlay"
+            android:alpha="0"
+            android:background="@android:color/black"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Nueva Categoria"
-            android:textSize="16sp" />
-    </LinearLayout>
+            android:layout_height="match_parent" />
+        <include
+            android:id="@+id/bottom_sheet_layout"
+            layout="@layout/options_layout" />
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
 </layout>

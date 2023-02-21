@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+        <import type="android.view.View" />
         <variable
             name="budgetViewModel"
             type="com.tanti.tantiapp.ui.viewmodel.BudgetViewModel" />
@@ -13,7 +14,6 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         tools:context=".ui.view.BudgetCreateActivity"
-        android:background="@color/white"
         android:orientation="vertical">
 
         <com.google.android.material.appbar.AppBarLayout
@@ -35,7 +35,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:title="Nueva Categoria"
+                app:title="Nueva Categoría"
                 app:titleTextAppearance="@style/Toolbar.TitleText" />
 
             <View
@@ -47,7 +47,10 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:padding="20dp"
+            android:paddingTop="@dimen/padding"
+            android:paddingBottom="@dimen/padding"
+            android:paddingStart="@dimen/padding_lg"
+            android:paddingEnd="@dimen/padding_lg"
             android:orientation="vertical">
 
             <androidx.core.widget.NestedScrollView
@@ -61,6 +64,7 @@
                     android:orientation="vertical">
 
                     <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/txt_description_layout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="10dp"
@@ -74,11 +78,12 @@
                             android:id="@+id/txt_description"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:hint="Descripcion"
+                            android:hint="Descripción"
                             android:text="@={budgetViewModel.name}"/>
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/txt_amount_layout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="10dp"
@@ -92,11 +97,12 @@
                             android:id="@+id/txt_amount"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:hint="Monto"
+                            android:hint="Presupuesto"
                             android:inputType="numberDecimal"
                             android:text="@={budgetViewModel.amount}"/>
                     </com.google.android.material.textfield.TextInputLayout>
                     <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/select_type_layout"
                         style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
@@ -107,7 +113,7 @@
                         app:boxCornerRadiusBottomStart="16dp"
                         app:boxCornerRadiusTopStart="16dp">
                         <AutoCompleteTextView
-                            android:id="@+id/selectType"
+                            android:id="@+id/select_type"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:inputType="none"
@@ -117,11 +123,16 @@
             </androidx.core.widget.NestedScrollView>
 
             <Button
+                android:visibility="@{budgetViewModel.loading ? View.GONE : View.VISIBLE}"
                 android:id="@+id/btn_create_budget"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Registrar Categoria"
+                android:text="Registrar Categoría"
+                android:textColor="@color/text_color_invert"
                 android:textSize="16sp" />
+            <include
+                android:visibility="@{budgetViewModel.loading ? View.VISIBLE : View.GONE}"
+                layout="@layout/button_loading" />
         </LinearLayout>
     </LinearLayout>
 </layout>

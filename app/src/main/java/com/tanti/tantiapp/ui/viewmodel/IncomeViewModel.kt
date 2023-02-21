@@ -7,9 +7,10 @@ import androidx.lifecycle.viewModelScope
 import com.tanti.tantiapp.data.model.IncomeModel
 import com.tanti.tantiapp.data.model.SourceModel
 import com.tanti.tantiapp.domain.CreateIncomeUseCase
+import com.tanti.tantiapp.domain.DeleteExpenseUseCase
+import com.tanti.tantiapp.domain.DeleteIncomeUseCase
 import com.tanti.tantiapp.domain.GetIncomesUseCase
-import com.tanti.tantiapp.utils.print
-import com.tanti.tantiapp.utils.toCleanDouble
+import com.tanti.tantiapp.shared.utils.toCleanDouble
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -19,24 +20,27 @@ import javax.inject.Inject
 @HiltViewModel
 class IncomeViewModel @Inject constructor(
     private val getIncomesUseCase: GetIncomesUseCase,
-    private val createIncomeUseCase: CreateIncomeUseCase
-): ViewModel() {
+    private val createIncomeUseCase: CreateIncomeUseCase,
+    private val deleteIncomeUseCase: DeleteIncomeUseCase,
+    ): ViewModel() {
     val incomesModel: MutableLiveData<List<IncomeModel>> = MutableLiveData<List<IncomeModel>>()
     val amount: MutableLiveData<String> = MutableLiveData<String>("0")
     val name: MutableLiveData<String> = MutableLiveData<String>("")
     val source: MutableLiveData<SourceModel> = MutableLiveData<SourceModel>()
+    val date: MutableLiveData<String> = MutableLiveData<String>("")
+    val loading: MutableLiveData<Boolean> = MutableLiveData<Boolean>(false)
 
     val isEmpty = incomesModel.map { income -> income.isEmpty() }
 
-    fun all() {
+    fun all(date: String) {
         viewModelScope.launch {
-            val result = getIncomesUseCase()
+            val result = getIncomesUseCase(date)
             incomesModel.postValue(result!!)
-            "result: $result".print()
         }
     }
 
     fun create () {
+        loading.postValue(true)
         viewModelScope.launch {
             runBlocking {
                 val job = launch {
@@ -45,9 +49,21 @@ class IncomeViewModel @Inject constructor(
                         name = name.value,
                         amount = amount.value?.toCleanDouble(),
                         source = source.value?.id,
+                        date = date.value
                     )
-                    val result = createIncomeUseCase(income)
-                    "income saved: $result".print()
+                    createIncomeUseCase(income)
+//                    loading.postValue(false)
+                }
+                job.join()
+            }
+        }
+    }
+
+    fun delete (id: String) {
+        viewModelScope.launch {
+            runBlocking {
+                val job = launch {
+                    deleteIncomeUseCase(id)
                 }
                 job.join()
             }

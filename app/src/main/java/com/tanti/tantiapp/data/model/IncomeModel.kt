@@ -5,4 +5,5 @@ data class IncomeModel (
     val name: String? = null,
     val amount: Double? = null,
     val source: Int? = null,
+    val date: String? = null,
 )

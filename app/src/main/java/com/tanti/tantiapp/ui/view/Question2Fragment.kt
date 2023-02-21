@@ -12,9 +12,9 @@ import com.tanti.tantiapp.R
 import com.tanti.tantiapp.ui.viewmodel.UserViewModel
 import com.tanti.tantiapp.data.model.UserModel
 import com.tanti.tantiapp.databinding.FragmentQuestion2Binding
-import com.tanti.tantiapp.utils.AppPreferences
-import com.tanti.tantiapp.utils.onTextChangedFormat
-import com.tanti.tantiapp.utils.toCleanDouble
+import com.tanti.tantiapp.shared.utils.AppPreferences
+import com.tanti.tantiapp.shared.utils.onTextChangedFormat
+import com.tanti.tantiapp.shared.utils.toCleanDouble
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -39,7 +39,7 @@ class Question2Fragment : Fragment() {
         binding.btnNext.setOnClickListener {
             userViewModel.update(UserModel(amount_monthly = userViewModel.amount.value?.toCleanDouble()))
             AppPreferences(sharedPreferences).setOnBoarding(3)
-            findNavController().navigate(R.id.action_question2Fragment_to_doneFragment)
+            findNavController().navigate(R.id.action_question2Fragment_to_question3Fragment)
         }
 
         return view

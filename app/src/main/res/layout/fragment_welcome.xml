@@ -16,8 +16,7 @@
         tools:context=".ui.view.WelcomeFragment"
         android:orientation="vertical"
         android:padding="30dp"
-        android:gravity="center_vertical"
-        android:background="@color/white">
+        android:gravity="center_vertical" >
 
         <LinearLayout
             android:visibility="@{userViewModel.userLoading ? View.GONE : View.VISIBLE}"
@@ -49,9 +48,11 @@
             <Button
                 android:id="@+id/btnLogin"
                 app:icon="@drawable/ic_google_icon"
+                app:iconTint="@color/text_color_invert"
                 android:layout_width="240dp"
                 android:layout_height="wrap_content"
                 android:text="Ingresar con Google"
+                android:textColor="@color/text_color_invert"
                 android:textSize="16sp"/>
         </LinearLayout>
 

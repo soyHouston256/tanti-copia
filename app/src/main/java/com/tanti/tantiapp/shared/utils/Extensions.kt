@@ -1,9 +1,13 @@
-package com.tanti.tantiapp.utils
+package com.tanti.tantiapp.shared.utils
 
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
+import android.widget.AutoCompleteTextView
 import android.widget.EditText
+import androidx.core.content.ContextCompat
+import com.tanti.tantiapp.R
+import java.util.*
 
 fun String.print() {
     Log.d("TANTI LOG", this!!)
@@ -44,4 +48,12 @@ fun String.toCleanDouble(): Double {
     val cleanString: String = this.replace("""[,]""".toRegex(), "").trim()
     if (cleanString.isNotEmpty()) return cleanString.toDouble()
     return 0.0
+}
+
+fun AutoCompleteTextView.cornerRounded() {
+    this.setDropDownBackgroundDrawable(ContextCompat.getDrawable(this.context, R.drawable.spinner_bg))
+}
+
+fun Double?.toRound(): String {
+    return String.format(Locale.US, "%.2f", this).trim()
 }

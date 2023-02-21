@@ -1,28 +1,29 @@
 package com.tanti.tantiapp.ui.view
 
 import android.content.Intent
+import android.content.SharedPreferences
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.MenuItem
 import android.widget.ArrayAdapter
 import androidx.activity.viewModels
-import androidx.fragment.app.viewModels
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.tanti.tantiapp.R
 import com.tanti.tantiapp.databinding.ActivityExpenseCreateBinding
 import com.tanti.tantiapp.ui.viewmodel.ExpenseViewModel
 import com.tanti.tantiapp.ui.viewmodel.SourceViewModel
-import com.tanti.tantiapp.utils.onTextChangedFormat
 import dagger.hilt.android.AndroidEntryPoint
 import androidx.lifecycle.Observer
 import com.tanti.tantiapp.data.model.BudgetModel
 import com.tanti.tantiapp.data.model.SourceModel
-import com.tanti.tantiapp.ui.view.adapters.BudgetAdapter
 import com.tanti.tantiapp.ui.viewmodel.BudgetViewModel
+import com.tanti.tantiapp.shared.utils.*
 import kotlinx.coroutines.*
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class ExpenseCreateActivity : AppCompatActivity() {
+    @Inject lateinit var sharedPreferences: SharedPreferences
     private lateinit var _binding: ActivityExpenseCreateBinding
     private val binding get() = _binding!!
     private val expenseViewModel: ExpenseViewModel by viewModels()
@@ -34,6 +35,10 @@ class ExpenseCreateActivity : AppCompatActivity() {
         _binding = ActivityExpenseCreateBinding.inflate(layoutInflater)
         val view = binding.root
         setContentView(view)
+
+        intent.extras?.let {
+            expenseViewModel.date.postValue(it.getString("date"))
+        }
 
         binding.lifecycleOwner = this
         binding.expenseViewModel = expenseViewModel
@@ -48,11 +53,21 @@ class ExpenseCreateActivity : AppCompatActivity() {
         sourceViewModel.all()
         budgetViewModel.all()
 
+        binding.selectCategory.cornerRounded()
+        binding.selectSource.cornerRounded()
+
         sourceViewModel.sourcesModel.observe(this, Observer {
             val arrayAdapter: ArrayAdapter<SourceModel> = ArrayAdapter<SourceModel>(this, android.R.layout.simple_dropdown_item_1line, it)
-            (binding.selectAccount as? MaterialAutoCompleteTextView)?.setAdapter(arrayAdapter)
-            binding.selectAccount.setOnItemClickListener { _, _, position, _ ->
+            (binding.selectSource as? MaterialAutoCompleteTextView)?.setAdapter(arrayAdapter)
+            binding.selectSource.setOnItemClickListener { _, _, position, _ ->
                 expenseViewModel.source.postValue(arrayAdapter.getItem(position))
+            }
+
+            val lastSourceId = AppPreferences(sharedPreferences).getLastSource()
+            if (lastSourceId != 0) {
+                val lastSource = it.find { source -> source.id == lastSourceId }
+                binding.selectSource.setText(lastSource?.name, false)
+                expenseViewModel.source.postValue(lastSource)
             }
         })
 
@@ -65,8 +80,31 @@ class ExpenseCreateActivity : AppCompatActivity() {
         })
 
         binding.btnCreateExpense.setOnClickListener {
-            GlobalScope.launch(Dispatchers.Main){ // launches coroutine in main thread
-                saveExpense()
+            GlobalScope.launch(Dispatchers.Main){
+                binding.selectCategoryLayout.isErrorEnabled = false
+                binding.txtDescriptionLayout.isErrorEnabled = false
+                binding.txtAmountLayout.isErrorEnabled = false
+                binding.selectSourceLayout.isErrorEnabled = false
+
+                if (expenseViewModel.budget.value == null) {
+                    binding.selectCategoryLayout.error = "Categoría no válida"
+                    binding.selectCategoryLayout.requestFocus()
+                }
+                else if (expenseViewModel.name.value.isNullOrEmpty()) {
+                    binding.txtDescriptionLayout.error = "Descripción no válida"
+                    binding.txtDescriptionLayout.requestFocus()
+                }
+                else if (expenseViewModel.amount.value?.toCleanDouble()!! <= 0.0) {
+                    binding.txtAmountLayout.error = "Monto no válido"
+                    binding.txtAmountLayout.requestFocus()
+                }
+                else if (expenseViewModel.source.value == null) {
+                    binding.selectSourceLayout.error = "Cuenta no válida"
+                    binding.selectSourceLayout.requestFocus()
+                }
+                else {
+                    saveExpense()
+                }
             }
         }
     }

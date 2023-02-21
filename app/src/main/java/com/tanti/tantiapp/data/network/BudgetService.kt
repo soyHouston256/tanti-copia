@@ -38,7 +38,23 @@ class BudgetService @Inject constructor() {
                 "budget_type" to budget.budget_type
             )
             db.collection("users").document(currentUser?.uid!!)
-                .collection("budget").document().set(data).await()
+                .collection("budget").document(budget.id!!).set(data).await()
+            budget
+        }
+    }
+
+    suspend fun update(budget: BudgetModel): BudgetModel {
+        return withContext(Dispatchers.IO) {
+            val db = Firebase.firestore
+            val currentUser = FirebaseAuth.getInstance().currentUser
+            val data = hashMapOf<String, Any?>(
+                "id" to budget.id,
+                "name" to budget.name,
+                "amount" to budget.amount,
+                "budget_type" to budget.budget_type
+            )
+            db.collection("users").document(currentUser?.uid!!)
+                .collection("budget").document(budget.id!!).update(data).await()
             budget
         }
     }

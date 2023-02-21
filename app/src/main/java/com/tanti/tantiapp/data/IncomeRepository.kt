@@ -8,11 +8,15 @@ import javax.inject.Inject
 class IncomeRepository @Inject constructor(
     private val api: IncomeService
 ): IncomeApi {
-    override suspend fun all(): List<IncomeModel> {
-        return api.all()
+    override suspend fun all(date: String): List<IncomeModel> {
+        return api.all(date)
     }
 
     override suspend fun create(income: IncomeModel): IncomeModel {
         return api.create(income)
+    }
+
+    override suspend fun delete(id: String): IncomeModel {
+        return api.delete(id)
     }
 }

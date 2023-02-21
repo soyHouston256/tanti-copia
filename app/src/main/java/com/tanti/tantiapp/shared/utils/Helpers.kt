@@ -1,4 +1,4 @@
-package com.tanti.tantiapp.utils
+package com.tanti.tantiapp.shared.utils
 
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols

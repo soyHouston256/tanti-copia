@@ -15,8 +15,7 @@
         tools:context=".ui.view.Question2Fragment"
         android:orientation="vertical"
         android:padding="30dp"
-        android:gravity="center_vertical"
-        android:background="@color/white">
+        android:gravity="center_vertical" >
 
         <LinearLayout
             android:layout_weight="1"
@@ -88,6 +87,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Continuar"
+            android:textColor="@color/text_color_invert"
             android:textSize="16sp"/>
     </LinearLayout>
 </layout>

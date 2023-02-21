@@ -5,5 +5,5 @@ data class UserModel (
     val email: String? = null,
     val name: String? = null,
     val recurring_expense: Int? = null,
-    val amount_monthly: Double? = null,
+    var amount_monthly: Double? = null,
 )

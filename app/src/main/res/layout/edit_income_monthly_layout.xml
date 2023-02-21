@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <import type="android.view.View"/>
+        <variable
+            name="userViewModel"
+            type="com.tanti.tantiapp.ui.viewmodel.UserViewModel" />
+    </data>
+
+    <LinearLayout
+        android:clickable="true"
+        android:focusable="true"
+        android:id="@+id/bottom_sheet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/sheet_bg"
+        android:orientation="vertical"
+        app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
+        app:behavior_peekHeight="0dp"
+        android:paddingTop="@dimen/padding_sm"
+        android:paddingBottom="@dimen/padding_sm"
+        android:paddingStart="@dimen/padding_lg"
+        android:paddingEnd="@dimen/padding_lg">
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="25dp"
+            app:boxCornerRadiusBottomEnd="16dp"
+            app:boxCornerRadiusTopEnd="16dp"
+            app:boxCornerRadiusBottomStart="16dp"
+            app:boxCornerRadiusTopStart="16dp"
+            android:layout_marginBottom="10dp"
+            style="@style/ThemeOverlay.Material3.TextInputEditText.OutlinedBox">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/txt_amount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Monto"
+                android:inputType="numberDecimal"
+                android:text="@={userViewModel.amount}"/>
+        </com.google.android.material.textfield.TextInputLayout>
+        <Button
+            android:enabled="@{userViewModel.amountIsValidate}"
+            android:visibility="@{userViewModel.userUpdateLoading ? View.GONE : View.VISIBLE}"
+            android:id="@+id/btn_update_income_monthly"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Actualizar"
+            android:textColor="@color/text_color_invert"
+            android:textSize="16sp" />
+        <include
+            android:visibility="@{userViewModel.userUpdateLoading ? View.VISIBLE : View.GONE}"
+            layout="@layout/button_loading" />
+    </LinearLayout>
+</layout>

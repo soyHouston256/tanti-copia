@@ -15,4 +15,8 @@ class BudgetRepository @Inject constructor(
     override suspend fun create(budget: BudgetModel): BudgetModel {
         return api.create(budget)
     }
+
+    override suspend fun update(budget: BudgetModel): BudgetModel {
+        return api.update(budget)
+    }
 }

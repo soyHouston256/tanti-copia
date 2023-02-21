@@ -6,21 +6,17 @@ import android.os.Bundle
 import android.view.MenuItem
 import android.widget.ArrayAdapter
 import androidx.activity.viewModels
-import androidx.fragment.app.viewModels
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.tanti.tantiapp.R
-import com.tanti.tantiapp.databinding.ActivityExpenseCreateBinding
-import com.tanti.tantiapp.ui.viewmodel.ExpenseViewModel
 import com.tanti.tantiapp.ui.viewmodel.SourceViewModel
-import com.tanti.tantiapp.utils.onTextChangedFormat
+import com.tanti.tantiapp.shared.utils.onTextChangedFormat
 import dagger.hilt.android.AndroidEntryPoint
 import androidx.lifecycle.Observer
-import com.tanti.tantiapp.data.model.BudgetModel
 import com.tanti.tantiapp.data.model.SourceModel
 import com.tanti.tantiapp.databinding.ActivityIncomeCreateBinding
-import com.tanti.tantiapp.ui.view.adapters.BudgetAdapter
-import com.tanti.tantiapp.ui.viewmodel.BudgetViewModel
 import com.tanti.tantiapp.ui.viewmodel.IncomeViewModel
+import com.tanti.tantiapp.shared.utils.cornerRounded
+import com.tanti.tantiapp.shared.utils.toCleanDouble
 import kotlinx.coroutines.*
 
 @AndroidEntryPoint
@@ -36,6 +32,10 @@ class IncomeCreateActivity : AppCompatActivity() {
         val view = binding.root
         setContentView(view)
 
+        intent.extras?.let {
+            incomeViewModel.date.postValue(it.getString("date"))
+        }
+
         binding.lifecycleOwner = this
         binding.incomeViewModel = incomeViewModel
         binding.txtAmount.onTextChangedFormat()
@@ -47,17 +47,38 @@ class IncomeCreateActivity : AppCompatActivity() {
         }
 
         sourceViewModel.all()
+
+        binding.selectSource.cornerRounded()
+
         sourceViewModel.sourcesModel.observe(this, Observer {
             val arrayAdapter: ArrayAdapter<SourceModel> = ArrayAdapter<SourceModel>(this, android.R.layout.simple_dropdown_item_1line, it)
-            (binding.selectAccount as? MaterialAutoCompleteTextView)?.setAdapter(arrayAdapter)
-            binding.selectAccount.setOnItemClickListener { _, _, position, _ ->
+            (binding.selectSource as? MaterialAutoCompleteTextView)?.setAdapter(arrayAdapter)
+            binding.selectSource.setOnItemClickListener { _, _, position, _ ->
                 incomeViewModel.source.postValue(arrayAdapter.getItem(position))
             }
         })
 
         binding.btnCreateIncome.setOnClickListener {
             GlobalScope.launch(Dispatchers.Main){ // launches coroutine in main thread
-                saveIncome()
+                binding.txtDescriptionLayout.isErrorEnabled = false
+                binding.txtAmountLayout.isErrorEnabled = false
+                binding.selectSourceLayout.isErrorEnabled = false
+
+                if (incomeViewModel.name.value.isNullOrEmpty()) {
+                    binding.txtDescriptionLayout.error = "Descripción no válida"
+                    binding.txtDescriptionLayout.requestFocus()
+                }
+                else if (incomeViewModel.amount.value?.toCleanDouble()!! <= 0.0) {
+                    binding.txtAmountLayout.error = "Monto no válido"
+                    binding.txtAmountLayout.requestFocus()
+                }
+                else if (incomeViewModel.source.value == null) {
+                    binding.selectSourceLayout.error = "Cuenta no válida"
+                    binding.selectSourceLayout.requestFocus()
+                }
+                else {
+                    saveIncome()
+                }
             }
         }
     }

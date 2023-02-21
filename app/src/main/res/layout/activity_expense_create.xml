@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+        <import type="android.view.View" />
         <variable
             name="expenseViewModel"
             type="com.tanti.tantiapp.ui.viewmodel.ExpenseViewModel" />
@@ -13,7 +14,6 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         tools:context=".ui.view.ExpenseCreateActivity"
-        android:background="@color/white"
         android:orientation="vertical">
 
         <com.google.android.material.appbar.AppBarLayout
@@ -47,7 +47,10 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:padding="20dp"
+            android:paddingTop="@dimen/padding"
+            android:paddingBottom="@dimen/padding"
+            android:paddingStart="@dimen/padding_lg"
+            android:paddingEnd="@dimen/padding_lg"
             android:orientation="vertical">
 
             <androidx.core.widget.NestedScrollView
@@ -61,17 +64,18 @@
                     android:orientation="vertical">
 
                     <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/select_category_layout"
                         style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:hint="Categoria"
+                        android:hint="Categoría"
                         android:layout_marginBottom="10dp"
                         app:boxCornerRadiusBottomEnd="16dp"
                         app:boxCornerRadiusTopEnd="16dp"
                         app:boxCornerRadiusBottomStart="16dp"
                         app:boxCornerRadiusTopStart="16dp">
                         <AutoCompleteTextView
-                            android:id="@+id/selectCategory"
+                            android:id="@+id/select_category"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:inputType="none"
@@ -79,6 +83,7 @@
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/txt_description_layout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="10dp"
@@ -92,11 +97,12 @@
                             android:id="@+id/txt_description"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:hint="Descripcion"
+                            android:hint="Descripción"
                             android:text="@={expenseViewModel.name}"/>
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/txt_amount_layout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="10dp"
@@ -115,6 +121,7 @@
                             android:text="@={expenseViewModel.amount}"/>
                     </com.google.android.material.textfield.TextInputLayout>
                     <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/select_source_layout"
                         style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
@@ -125,7 +132,7 @@
                         app:boxCornerRadiusBottomStart="16dp"
                         app:boxCornerRadiusTopStart="16dp">
                         <AutoCompleteTextView
-                            android:id="@+id/selectAccount"
+                            android:id="@+id/select_source"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:inputType="none"
@@ -135,11 +142,16 @@
             </androidx.core.widget.NestedScrollView>
 
             <Button
+                android:visibility="@{expenseViewModel.loading ? View.GONE : View.VISIBLE}"
                 android:id="@+id/btn_create_expense"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Registrar Gasto"
+                android:textColor="@color/text_color_invert"
                 android:textSize="16sp" />
+            <include
+                android:visibility="@{expenseViewModel.loading ? View.VISIBLE : View.GONE}"
+                layout="@layout/button_loading" />
         </LinearLayout>
     </LinearLayout>
 </layout>
